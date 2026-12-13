@@ -2,5 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["__version__"]
+from scp_verifier.sdk import ShadowCutoverVerifier
+
+__all__ = ["ShadowCutoverVerifier", "__version__"]
 __version__ = "0.1.0"
