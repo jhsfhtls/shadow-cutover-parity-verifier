@@ -1,0 +1,17 @@
+version: "1.0"
+decimal_precision: 18
+decimal_scale: 4
+rounding: "ROUND_HALF_EVEN"
+reference_timezone: "America/Manaus"
+supported_timezones:
+  - "America/Manaus"
+  - "America/Sao_Paulo"
+  - "UTC"
+volatile_fields_allowlist:
+  - "request_id"
+  - "trace_id"
+  - "span_id"
+  - "generated_at"
+  - "server_timestamp"
+p95_max_regression_ratio: "1.2500"
+hash_buckets: 64

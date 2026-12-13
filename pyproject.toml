@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools==82.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-cutover-parity-verifier"
+version = "0.1.0"
+description = "Stateless dual-run shadow replay, streaming DuckDB hash-bucket diff, root-cause classifier, and zero-downtime canary cutover verifier"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "duckdb==2.0.0",
+    "fastapi==0.165.0",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.4",
+    "typer==0.29.3",
+    "tzdata==2026.6",
+    "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "types-PyYAML==6.0.12.20261122",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+explicit_package_bases = true
+mypy_path = "src"

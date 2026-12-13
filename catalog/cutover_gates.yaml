@@ -1,0 +1,18 @@
+version: "1.0"
+stages:
+  - name: "SHADOW_0_PCT"
+    traffic_pct: 0
+  - name: "CANARY_5_PCT"
+    traffic_pct: 5
+  - name: "CANARY_25_PCT"
+    traffic_pct: 25
+  - name: "CANARY_50_PCT"
+    traffic_pct: 50
+  - name: "CUTOVER_100_PCT"
+    traffic_pct: 100
+gates:
+  max_critical_financial_mismatches: 0
+  max_contract_drift_count: 0
+  max_p95_regression_ratio: "1.2500"
+  rollback_target_ms: 50
+  auto_rollback_state: "AUTO_ROLLBACK_TO_LEGACY"
